@@ -1,5 +1,6 @@
 Name:                io-streams
 Version:             1.5.2.2
+x-revision:          8
 License:             BSD3
 License-file:        LICENSE
 Category:            Data, Network, IO-Streams
@@ -8,9 +9,11 @@ Maintainer:          Gregory Collins <greg@gregorycollins.net>
 Cabal-version:       >= 1.10
 Synopsis:            Simple, composable, and easy-to-use stream I/O
 Tested-With:
-  GHc == 9.10.0
-  GHc == 9.8.2
-  GHc == 9.6.4
+  GHC == 9.14.2
+  GHC == 9.12.5
+  GHC == 9.10.3
+  GHC == 9.8.4
+  GHC == 9.6.7
   GHC == 9.4.8
   GHC == 9.2.8
   GHC == 9.0.2
@@ -140,7 +143,7 @@ Library
                      primitive          >= 0.2   && <0.10,
                      process            >= 1.1   && <1.7,
                      text               >=0.10   && <1.3  || >= 2.0 && <2.2,
-                     time               >= 1.2   && <1.15,
+                     time               >= 1.2   && <1.17,
                      transformers       >= 0.2   && <0.7,
                      vector             >= 0.7   && <0.14
 
@@ -158,7 +161,7 @@ Library
   if flag(Network)
     Exposed-modules: System.IO.Streams.Network
     Other-modules:   System.IO.Streams.Internal.Network
-    Build-depends:   network            >= 2.3   && <4
+    Build-depends:   network            >= 2.3   && <4.1
     cpp-options:     -DENABLE_NETWORK
 
   other-extensions:
@@ -236,7 +239,7 @@ Test-suite testsuite
     Build-depends:   network
     cpp-options:     -DENABLE_NETWORK
 
-  Build-depends:     base,
+  Build-depends:     base               >= 4     && <5,
                      attoparsec,
                      bytestring,
                      deepseq            >= 1.2   && <1.6,
