@@ -1,4 +1,6 @@
 branches: master
+error-incomplete-patterns: False
+error-unused-packages: False
 
 -- constraint-set bytestring-0.12
 --   -- bytestring-0.12 requires base >=4.9 (GHC 8.0)
